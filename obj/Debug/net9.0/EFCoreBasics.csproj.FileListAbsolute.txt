@@ -146,3 +146,4 @@ C:\Users\Bao\OneDrive\Máy tính\EFCoreBasics\EFCoreBasics\obj\Debug\net9.0\refi
 C:\Users\Bao\OneDrive\Máy tính\EFCoreBasics\EFCoreBasics\obj\Debug\net9.0\EFCoreBasics.pdb
 C:\Users\Bao\OneDrive\Máy tính\EFCoreBasics\EFCoreBasics\obj\Debug\net9.0\EFCoreBasics.genruntimeconfig.cache
 C:\Users\Bao\OneDrive\Máy tính\EFCoreBasics\EFCoreBasics\obj\Debug\net9.0\ref\EFCoreBasics.dll
+C:\Users\Bao\OneDrive\Máy tính\EFCoreBasics\EFCoreBasics\obj\Debug\net9.0\EFCoreBasics.sourcelink.json

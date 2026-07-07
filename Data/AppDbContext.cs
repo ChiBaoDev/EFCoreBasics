@@ -7,6 +7,8 @@ public class AppDbContext : DbContext
 {
     public DbSet<Student> Students { get; set; }
 
+    public DbSet<Product> Products { get; set; }
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         optionsBuilder.UseNpgsql(
