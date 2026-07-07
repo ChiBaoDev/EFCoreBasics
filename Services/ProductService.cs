@@ -36,4 +36,16 @@ public class ProductService
     {
         await _repository.DeleteAsync(product);
     }
+    public async Task<List<Product>> GetPagedProductsAsync(
+        string? search,
+        int page,
+        int pageSize,
+        string? sortBy)
+    {
+    return await _repository.GetPagedProductsAsync(
+        search,
+        page,
+        pageSize,
+        sortBy);
+    }
 }

@@ -40,4 +40,42 @@ public class ProductRepository : IProductRepository
         _context.Products.Remove(product);
         await _context.SaveChangesAsync();
     }
+    public async Task<List<Product>> GetPagedProductsAsync(
+    string? search,
+    int page,
+    int pageSize,
+    string? sortBy)
+    {
+        var query = _context.Products.AsQueryable();
+
+        // Search
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            query = query.Where(x =>
+                x.Name.ToLower().Contains(search.ToLower()));
+        }
+
+        // Sort
+        switch (sortBy?.Trim().ToLower())
+        {
+            case "price":
+                query = query.OrderBy(x => x.Price);
+                break;
+
+            case "stock":
+                query = query.OrderBy(x => x.Stock);
+                break;
+
+            default:
+                query = query.OrderBy(x => x.Name);
+                break;
+        }
+
+        // Pagination
+        query = query
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize);
+
+        return await query.ToListAsync();
+    }
 }

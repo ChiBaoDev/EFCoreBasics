@@ -14,6 +14,8 @@ while (true)
     Console.WriteLine("3. Tìm sản phẩm theo ID");
     Console.WriteLine("4. Cập nhật sản phẩm");
     Console.WriteLine("5. Xóa sản phẩm");
+    Console.WriteLine("6. Hiển thị danh sách có phân trang");
+    Console.WriteLine("7. Thêm dữ liệu mẫu");
     Console.WriteLine("0. Thoát");
 
     Console.Write("Chọn: ");
@@ -119,6 +121,64 @@ while (true)
                 await service.DeleteProductAsync(product);
 
                 Console.WriteLine("Xóa thành công.");
+            break;
+        }
+        case "6":
+        {
+                Console.Write("Nhập từ khóa tìm kiếm (bỏ trống nếu không tìm kiếm): ");
+                string? search = Console.ReadLine();
+
+                Console.Write("Nhập số trang: ");
+                int page = int.Parse(Console.ReadLine()!);
+
+                Console.Write("Nhập số lượng sản phẩm trên mỗi trang: ");
+                int pageSize = int.Parse(Console.ReadLine()!);
+
+                Console.Write("Sắp xếp theo (Name, Price, Stock) hoặc bỏ trống: ");
+                string? sortBy = Console.ReadLine();
+
+                var pagedProducts = await service.GetPagedProductsAsync(search, page, pageSize, sortBy);
+
+                if (pagedProducts.Count == 0)
+                {
+                    Console.WriteLine("Không có sản phẩm nào.");
+                }
+                else
+                {
+                    foreach (var product in pagedProducts)
+                    {
+                        Console.WriteLine($"{product.Id} - {product.Name} - {product.Price} - {product.Stock}");
+                    }
+                }
+            break;
+        }
+        case "7":
+        {
+            var products = new List<Product>
+            {
+                new Product { Name = "iPhone 15", Price = 25000000, Stock = 10, CreatedAt = DateTime.UtcNow },
+                new Product { Name = "iPhone 14", Price = 20000000, Stock = 8, CreatedAt = DateTime.UtcNow },
+                new Product { Name = "Samsung Galaxy S24", Price = 22000000, Stock = 12, CreatedAt = DateTime.UtcNow },
+                new Product { Name = "Samsung Galaxy A55", Price = 9000000, Stock = 20, CreatedAt = DateTime.UtcNow },
+                new Product { Name = "Xiaomi 14", Price = 17000000, Stock = 15, CreatedAt = DateTime.UtcNow },
+                new Product { Name = "OPPO Reno 12", Price = 11000000, Stock = 18, CreatedAt = DateTime.UtcNow },
+                new Product { Name = "Vivo V30", Price = 10500000, Stock = 14, CreatedAt = DateTime.UtcNow },
+                new Product { Name = "MacBook Air M3", Price = 32000000, Stock = 6, CreatedAt = DateTime.UtcNow },
+                new Product { Name = "MacBook Pro M4", Price = 48000000, Stock = 4, CreatedAt = DateTime.UtcNow },
+                new Product { Name = "Dell XPS 13", Price = 35000000, Stock = 7, CreatedAt = DateTime.UtcNow },
+                new Product { Name = "Asus ROG Strix", Price = 38000000, Stock = 5, CreatedAt = DateTime.UtcNow },
+                new Product { Name = "Lenovo Legion 5", Price = 29000000, Stock = 9, CreatedAt = DateTime.UtcNow },
+                new Product { Name = "iPad Air", Price = 18000000, Stock = 11, CreatedAt = DateTime.UtcNow },
+                new Product { Name = "Apple Watch Series 10", Price = 12000000, Stock = 16, CreatedAt = DateTime.UtcNow },
+                new Product { Name = "AirPods Pro 2", Price = 6000000, Stock = 25, CreatedAt = DateTime.UtcNow }
+            };
+
+            foreach (var product in products)
+            {
+                await service.AddProductAsync(product);
+            }
+
+            Console.WriteLine("Đã thêm 15 sản phẩm mẫu.");
             break;
         }
         case "0":
