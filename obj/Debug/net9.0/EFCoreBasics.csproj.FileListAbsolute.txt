@@ -140,10 +140,10 @@ C:\Users\Bao\OneDrive\Máy tính\EFCoreBasics\EFCoreBasics\obj\Debug\net9.0\EFCo
 C:\Users\Bao\OneDrive\Máy tính\EFCoreBasics\EFCoreBasics\obj\Debug\net9.0\EFCoreBasics.AssemblyInfoInputs.cache
 C:\Users\Bao\OneDrive\Máy tính\EFCoreBasics\EFCoreBasics\obj\Debug\net9.0\EFCoreBasics.AssemblyInfo.cs
 C:\Users\Bao\OneDrive\Máy tính\EFCoreBasics\EFCoreBasics\obj\Debug\net9.0\EFCoreBasics.csproj.CoreCompileInputs.cache
+C:\Users\Bao\OneDrive\Máy tính\EFCoreBasics\EFCoreBasics\obj\Debug\net9.0\EFCoreBasics.sourcelink.json
 C:\Users\Bao\OneDrive\Máy tính\EFCoreBasics\EFCoreBasics\obj\Debug\net9.0\EFCoreBa.C5B6D773.Up2Date
 C:\Users\Bao\OneDrive\Máy tính\EFCoreBasics\EFCoreBasics\obj\Debug\net9.0\EFCoreBasics.dll
 C:\Users\Bao\OneDrive\Máy tính\EFCoreBasics\EFCoreBasics\obj\Debug\net9.0\refint\EFCoreBasics.dll
 C:\Users\Bao\OneDrive\Máy tính\EFCoreBasics\EFCoreBasics\obj\Debug\net9.0\EFCoreBasics.pdb
 C:\Users\Bao\OneDrive\Máy tính\EFCoreBasics\EFCoreBasics\obj\Debug\net9.0\EFCoreBasics.genruntimeconfig.cache
 C:\Users\Bao\OneDrive\Máy tính\EFCoreBasics\EFCoreBasics\obj\Debug\net9.0\ref\EFCoreBasics.dll
-C:\Users\Bao\OneDrive\Máy tính\EFCoreBasics\EFCoreBasics\obj\Debug\net9.0\EFCoreBasics.sourcelink.json

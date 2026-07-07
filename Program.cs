@@ -16,6 +16,7 @@ while (true)
     Console.WriteLine("5. Xóa sản phẩm");
     Console.WriteLine("6. Hiển thị danh sách có phân trang");
     Console.WriteLine("7. Thêm dữ liệu mẫu");
+    Console.WriteLine("8. Hiển thị sản phẩm kèm Category");
     Console.WriteLine("0. Thoát");
 
     Console.Write("Chọn: ");
@@ -179,6 +180,20 @@ while (true)
             }
 
             Console.WriteLine("Đã thêm 15 sản phẩm mẫu.");
+            break;
+        }
+        case "8":
+        {
+            var products = await service.GetProductsIncludeCategoryAsync();
+
+            foreach (var product in products)
+            {
+                Console.WriteLine(
+                    $"{product.Id} - {product.Name} - " +
+                    $"Category: {product.Category?.Name ?? "Chưa có"}"
+                );
+            }
+
             break;
         }
         case "0":

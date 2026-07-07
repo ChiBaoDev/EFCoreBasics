@@ -48,4 +48,8 @@ public class ProductService
         pageSize,
         sortBy);
     }
+    public async Task<List<Product>> GetProductsIncludeCategoryAsync()
+    {
+        return await _repository.GetProductsIncludeCategoryAsync();
+    }
 }

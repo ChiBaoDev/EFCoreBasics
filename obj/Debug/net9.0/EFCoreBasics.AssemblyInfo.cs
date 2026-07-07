@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EFCoreBasics")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+00d931e6abbe2a5088b46eb2a3783275aa71b72c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7479e402311bca16cab87d67a37ab9804b3e04a7")]
 [assembly: System.Reflection.AssemblyProductAttribute("EFCoreBasics")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EFCoreBasics")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

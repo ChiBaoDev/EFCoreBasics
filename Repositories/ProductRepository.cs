@@ -78,4 +78,12 @@ public class ProductRepository : IProductRepository
 
         return await query.ToListAsync();
     }
+
+
+    public async Task<List<Product>> GetProductsIncludeCategoryAsync()
+    {
+        return await _context.Products
+            .Include(p => p.Category)
+            .ToListAsync();
+    }
 }
