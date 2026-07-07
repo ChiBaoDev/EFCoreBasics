@@ -1,29 +1,13 @@
-# EF Core Basics - Day 03
+# EF Core Basics - Day 05
 
-## Mục tiêu
+## connectstring mẫu
 
-- Tìm hiểu cách sử dụng LINQ với Entity Framework Core.
-- Thực hiện tìm kiếm dữ liệu theo từ khóa.
-- Sắp xếp dữ liệu theo nhiều tiêu chí.
-- Thực hiện phân trang (Pagination).
-- Hiểu cách sử dụng IQueryable, CountAsync() và ToListAsync().
-
----
-
-## Kiến thức áp dụng
-
-- LINQ
-- Where()
-- OrderBy()
-- Skip()
-- Take()
-- CountAsync()
-- ToListAsync()
-- IQueryable
-- Search không phân biệt chữ hoa/thường
-- Pagination
-
----
+protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+{
+    optionsBuilder.UseNpgsql(
+        "Host=localhost;Port=5432;Database=EFCoreBasicsDb;Username=postgres;Password=your_password"
+    );
+}
 
 ## Chức năng
 
@@ -101,8 +85,6 @@ Ví dụ:
 ---
 
 # Test Cases
-
-
 
 | STT | Chức năng                    | Input                                             | Kết quả mong đợi                                                | Kết quả |
 | --- | ------------------------------ | ------------------------------------------------- | ------------------------------------------------------------------- | --------- |

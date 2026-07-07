@@ -5,7 +5,8 @@ using EFCoreBasics.Models;
 var context = new AppDbContext();
 IProductRepository repository = new ProductRepository(context);
 ProductService service = new ProductService(repository);
-
+ICategoryRepository categoryRepository = new CategoryRepository(context);
+CategoryService categoryService = new CategoryService(categoryRepository);
 while (true)
 {
     Console.WriteLine("\n===== PRODUCT MANAGEMENT =====");
@@ -17,6 +18,13 @@ while (true)
     Console.WriteLine("6. Hiển thị danh sách có phân trang");
     Console.WriteLine("7. Thêm dữ liệu mẫu");
     Console.WriteLine("8. Hiển thị sản phẩm kèm Category");
+
+    Console.WriteLine("\n===== CATEGORY MANAGEMENT =====");
+    Console.WriteLine("9. Thêm Category");
+    Console.WriteLine("10. Hiển thị Category");
+    Console.WriteLine("11. Cập nhật Category");
+    Console.WriteLine("12. Xóa Category");
+
     Console.WriteLine("0. Thoát");
 
     Console.Write("Chọn: ");
@@ -191,6 +199,84 @@ while (true)
                 Console.WriteLine(
                     $"{product.Id} - {product.Name} - " +
                     $"Category: {product.Category?.Name ?? "Chưa có"}"
+                );
+            }
+
+            break;
+        }
+        case "9":
+        {
+            Console.Write("Tên Category: ");
+            string name = Console.ReadLine()!;
+
+            await categoryService.AddAsync(new Category
+            {
+                Name = name
+            });
+
+            Console.WriteLine("Thêm Category thành công.");
+            break;
+        }
+
+        case "10":
+        {
+            var categories = await categoryService.GetAllAsync();
+
+            foreach (var category in categories)
+            {
+                Console.WriteLine(
+                    $"{category.Id} - {category.Name} - Số sản phẩm: {category.Products.Count}"
+                );
+            }
+
+            break;
+        }
+
+        case "11":
+        {
+            Console.Write("Nhập Category ID cần sửa: ");
+            int id = int.Parse(Console.ReadLine()!);
+
+            var category = await categoryService.GetByIdAsync(id);
+
+            if (category == null)
+            {
+                Console.WriteLine("Không tìm thấy Category.");
+                break;
+            }
+
+            Console.Write("Tên mới: ");
+            category.Name = Console.ReadLine()!;
+
+            await categoryService.UpdateAsync(category);
+
+            Console.WriteLine("Cập nhật Category thành công.");
+            break;
+        }
+
+        case "12":
+        {
+            Console.Write("Nhập Category ID cần xóa: ");
+            int id = int.Parse(Console.ReadLine()!);
+
+            var category = await categoryService.GetByIdAsync(id);
+
+            if (category == null)
+            {
+                Console.WriteLine("Không tìm thấy Category.");
+                break;
+            }
+
+            try
+            {
+                await categoryService.DeleteAsync(category);
+
+                Console.WriteLine("Xóa Category thành công.");
+            }
+            catch (Exception)
+            {
+                Console.WriteLine(
+                    "Không thể xóa Category vì Category này đang có Product."
                 );
             }
 
